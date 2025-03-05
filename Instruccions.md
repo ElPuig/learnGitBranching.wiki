@@ -6,7 +6,7 @@ Es faran servir d'exemples comandes amb `incus`, però es pot fer servir `lxc` i
 ## A la màquina host
 ```
 incus launch images:ubuntu/24.04 git-sim
-incus exec LearnGitBranching -- /bin/bash
+incus exec git-sim -- /bin/bash
 ```
 ## Al contenidor
 ```

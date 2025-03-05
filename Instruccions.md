@@ -5,7 +5,7 @@ Es faran servir d'exemples comandes amb `incus`, però es pot fer servir `lxc` i
 
 ## A la màquina host
 ```
-incus launch images:ubuntu/24.04 LearnGitBranching
+incus launch images:ubuntu/24.04 git-sim
 incus exec LearnGitBranching -- /bin/bash
 ```
 ## Al contenidor
@@ -26,7 +26,7 @@ A partir d'aquest punt, obrint un navegador dins l'amfitrió i apuntant a l'adre
 # Activar l'accés al contenidor via SSH per a desenvolupar amb Visual Studio Code
 ## A la màquina host
 ```
-incus exec LearnGitBranching -- /bin/bash
+incus exec git-sim -- /bin/bash
 ```
 ## Al contenidor
 ```

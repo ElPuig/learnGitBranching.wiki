@@ -48,3 +48,22 @@ Si es vol poder accedir via hostname en comptes de fer servir la IP del contenid
 Si es vol que es pugui accedir al contenidor via SSH sense que demani password.
 1. Generar les claus, **només si no s'ha fet mai**: `ssh-keygen -t rsa`.
 2. Copiar la clau pública al contenidor: `ssh-copy-id -i $HOME/.ssh/id_rsa.pub root@git-sim`.
+
+# Preparar un examen
+Els nivells del simulador es configuren fent servir un fitxer JSON, es recomana generar-los des del mateix simulador:
+```
+level builder
+<preparar inici>
+define start
+<preparar el final>
+define goal
+define name 
+edit dialog
+finish
+```
+**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix. **NO** se n'ha de pujar al repositori, sinó que s'ha de copiar manualment al servidor, dins la carpeta `src\levels\exams` substituint el contingut d'algun dels fitxers ja existents (allà ja s'ha configurat git per a ignorar els fitxers que apareguin dins la carpeta `exams`). 
+
+Un cop copiat el contingut, cal compilar l'aplicació de nou amb la comanda `yarn gulp fastBuild`.
+
+# Com s'ha creat una nova pestanya per als exàmens
+Perquè aparegui una pestanya "exàmens" s'ha fet el següent:

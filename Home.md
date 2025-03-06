@@ -17,11 +17,10 @@ finish
 1. Cal modificar només aquests paràmetres de l'ofuscador:  
 ![image](https://github.com/user-attachments/assets/c82a8b8f-b783-432a-90c7-2adf5354995f)
 
-1. Copiar el codi ofuscar, substituint el contingut d'algun examen ja existent dins la carpeta `src\levels\exams`.
-1. Pujar els canvis al repositori (`git push`). 
-1. Actualitzar el servidor de producció (`git pull && yarn gulp fastBuild`). 
+1. Copiar el codi ofuscar, substituint el contingut d'algun examen ja existent dins la carpeta `src\levels\exams` **dins el servidor directament**. **NO PUJAR EL CODI D'UN EXAMEN AL REPOSITORI.**
+1. Actualitzar el servidor de producció (`yarn gulp fastBuild`). 
 
-**NOTA:** inicialment es volia mantenir aquest repositori com a públic amb finalitats educatives, però resulta senzill desofuscar el codi generat (https://obf-io.deobfuscate.io/) i obtenir així la solució a l'exercici. La idea és que el codi estigui obfuscat durant l'examen perquè no puguin obtenir la solució fent servir l'inspector d'objectes del navegador, tenint en compte que haurien de tenir l'accés a internet capat per a evitar l'ús d'eines de desofuscació.
+**NOTA:** resulta senzill desofuscar el codi generat (https://obf-io.deobfuscate.io/) i obtenir així la solució a l'exercici, però com que aquest repo és un fork de l'original, GitHub no permet marcar-lo com a privat. La idea és que el codi estigui obfuscat durant l'examen perquè no puguin obtenir la solució fent servir l'inspector d'objectes del navegador, tenint en compte que haurien de tenir l'accés a internet capat per a evitar l'ús d'eines de desofuscació. És per aquest motiu que es demana modificar directament el codi al servidor i no pujar-lo al repositori (el servidor ja té configurat git per a ignorar els canvis que es facin a la carpeta `src\levels\exams`). 
 
 Finalment, compartir l'URL amb els alumnes fent servir el codi de l'examen (el codi sempre és `exam_N_`, on `N` és el codi numèric del nivell que assigna automàticament el simulador): `http://git-sim/?locale=es_ES&level=exams1`.
 

@@ -3,7 +3,7 @@ Contingut original de la wiki amb instruccions i descripció de les comandes: ht
 # Preparar un examen
 Els nivells del simulador es configuren fent servir un fitxer JSON, es recomana generar-los des del mateix simulador:
 ```
-level builder
+build level
 <preparar inici>
 define start
 <preparar el final>

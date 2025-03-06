@@ -67,3 +67,7 @@ Un cop copiat el contingut, cal compilar l'aplicació de nou amb la comanda `yar
 
 # Com s'ha creat una nova pestanya per als exàmens
 Perquè aparegui una pestanya "exàmens" s'ha fet el següent:
+1. src/js/intl: s'ha afegit una entrada per a traduir el nom de la pestanya (`exams-levels-tab`).
+2. src/js/views: s'ha afegit una nova entrada a l'array `tabs` dins el mètode `initialize` per als examens (`exams`).
+3. src/levels: s'ha afegit un nou atribut `exams` a la variable `exports.levelSequences`.
+4. src/levels/exams: s'ha creat la nova carpeta i s'han afegit nous nivells a dins. 

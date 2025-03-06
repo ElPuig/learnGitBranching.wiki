@@ -16,6 +16,8 @@ finish
 
 Un cop copiat el contingut, cal compilar l'aplicació de nou amb la comanda `yarn gulp fastBuild`.
 
+Finalment, compartir la URL amb els alumnes fent servir el codi de l'examen (el codi sempre és exam_N_, on N és el codi numèric del nivell que assigna automàticament el simulador): `http://git-sim/?locale=es_ES&level=exams1`.
+
 # Desenvolupament
 ## Desplegament dins un contenidor LXC / Incus
 Es faran servir d'exemples comandes amb `incus`, però es pot fer servir `lxc` indistintament. 

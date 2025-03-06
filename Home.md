@@ -44,6 +44,7 @@ cd html
 
 echo ".yarn" >> .git/info/exclude
 echo "src/levels/exams" >> .git/info/exclude
+git update-index --assume-unchanged src/levels/exams/*
 
 yarn install
 npx --yes browserslist@latest --update-db

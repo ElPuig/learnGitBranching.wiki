@@ -12,7 +12,10 @@ define name
 edit dialog
 finish
 ```
-**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix. **NO** se n'ha de pujar al repositori, sinó que s'ha de copiar manualment al servidor, dins la carpeta `src\levels\exams` substituint el contingut d'algun dels fitxers ja existents (allà ja s'ha configurat git per a ignorar els fitxers que apareguin dins la carpeta `exams`). 
+**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix:
+1. Cal ofuscar el codi font, es recomana la següent eina lliure i gratuïta: https://obfuscator.io/
+2. **NO** se n'ha de pujar al repositori, sinó que s'ha de copiar manualment al servidor, dins la carpeta `src\levels\exams` substituint el contingut d'algun dels fitxers ja existents.
+3. Al servidor ja s'ha configurat git per tal que ignori els canvis dins la carpeta `exams`, recorda fer el mateix al teu entorn de desenvolupament. 
 
 Un cop copiat el contingut, cal compilar l'aplicació de nou amb la comanda `yarn gulp fastBuild`.
 

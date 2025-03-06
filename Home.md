@@ -42,6 +42,9 @@ rm -rf html
 git clone https://github.com/ElPuig/learnGitBranching.git html
 cd html
 
+echo ".yarn" >> .git/info/exclude
+echo "src/levels/exams" >> .git/info/exclude
+
 yarn install
 npx --yes browserslist@latest --update-db
 yarn gulp fastBuild

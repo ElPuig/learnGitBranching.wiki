@@ -12,15 +12,28 @@ define name
 edit dialog
 finish
 ```
-Un cop exportat el fitxer JSON, modificar l'idioma de `en_US` per `es_ES`.
-
-**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix. Per a evitar que els alumnes puguin preparar-se la solució a l'examen abans de la data establerta, cal fer el següent:
-1. Cal ofuscar el codi font, es recomana la següent eina lliure i gratuïta: https://obfuscator.io/
-1. Cal modificar només aquests paràmetres de l'ofuscador:  
+1. Un cop exportat el fitxer JSON, modificar l'idioma de `en_US` per `es_ES`.
+1. Preparar el fitxer del codi font, afegint el JSON generat al fitxer javascript. Exemple:
+```
+exports.level = {
+  "goalTreeString": "%7B%22branches%22%3A%7B%22main%22%3A [...]",
+  "solutionCommand": "git commit;git commit; [...]",
+  "startTree": "{\"branches\":{\"main\":{\"target\": [...]",
+  "name": {
+    "es_ES": "2024-2025 Grup"
+  },
+  "hint": {
+    "es_ES": ""
+  }
+};
+```
+**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix. Per a evitar que els alumnes puguin preparar-se la solució a l'examen abans de la data establerta:  
+3. Cal ofuscar el codi font, es recomana la següent eina lliure i gratuïta: https://obfuscator.io/  
+3.1. Cal modificar només aquests paràmetres de l'ofuscador:  
 ![image](https://github.com/user-attachments/assets/c82a8b8f-b783-432a-90c7-2adf5354995f)
 
-1. Copiar el codi ofuscar, substituint el contingut d'algun examen ja existent dins la carpeta `src\levels\exams` **dins el servidor directament**. **NO PUJAR EL CODI D'UN EXAMEN AL REPOSITORI.**
-1. Actualitzar el servidor de producció (`yarn gulp fastBuild`). 
+3.2. Copiar el codi fon java a ofuscar, substituint el contingut d'algun examen ja existent dins la carpeta `src\levels\exams` **dins el servidor directament**. **NO PUJAR EL CODI D'UN EXAMEN AL REPOSITORI.**  
+4. Actualitzar el servidor de producció (`yarn gulp fastBuild`). 
 
 **NOTA:** resulta senzill desofuscar el codi generat (https://obf-io.deobfuscate.io/) i obtenir així la solució a l'exercici, però com que aquest repo és un fork de l'original, GitHub no permet marcar-lo com a privat. La idea és que el codi estigui obfuscat durant l'examen perquè no puguin obtenir la solució fent servir l'inspector d'objectes del navegador, tenint en compte que haurien de tenir l'accés a internet capat per a evitar l'ús d'eines de desofuscació. És per aquest motiu que es demana modificar directament el codi al servidor i no pujar-lo al repositori (el servidor ja té configurat git per a ignorar els canvis que es facin a la carpeta `src\levels\exams`). 
 

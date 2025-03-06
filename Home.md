@@ -12,6 +12,8 @@ define name
 edit dialog
 finish
 ```
+Un cop exportat el fitxer JSON, modificar l'idioma de `en_US` per `es_ES`.
+
 **Important:** el fitxer JSON que defineix el nivell conté la solució al mateix. Per a evitar que els alumnes puguin preparar-se la solució a l'examen abans de la data establerta, cal fer el següent:
 1. Cal ofuscar el codi font, es recomana la següent eina lliure i gratuïta: https://obfuscator.io/
 1. Cal modificar només aquests paràmetres de l'ofuscador:  

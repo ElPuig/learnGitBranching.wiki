@@ -1,54 +1,5 @@
 Contingut original de la wiki amb instruccions i descripció de les comandes: https://github.com/pcottle/learnGitBranching/wiki
 
-# Desplegament dins un contenidor LXC / Incus
-Es faran servir d'exemples comandes amb `incus`, però es pot fer servir `lxc` indistintament. 
-
-## A la màquina host
-```
-incus launch images:ubuntu/24.04 git-sim
-incus exec git-sim -- /bin/bash
-```
-## Al contenidor
-```
-apt install git nodejs npm apache2 nano openssh-server -y
-npm install -g yarn gulp-cli
-cd /var/www
-rm -rf html
-git clone https://github.com/ElPuig/learnGitBranching.git html
-cd html
-
-yarn install
-npx --yes browserslist@latest --update-db
-yarn gulp fastBuild
-```
-A partir d'aquest punt, obrint un navegador dins l'amfitrió i apuntant a l'adreça IP del contenidor, s'hauria de poder accedir al simulador. 
-
-# Activar l'accés al contenidor via SSH per a desenvolupar amb Visual Studio Code
-## A la màquina host
-```
-incus exec git-sim -- /bin/bash
-```
-## Al contenidor
-```
-sudo passwd root
-sudo nano /etc/ssh/sshd_config
-```
-Modificar la línia ` PermitRootLogin` perquè quedi com ` PermitRootLogin yes`.
-```
-sudo systemctl restart ssh
-```
-## Opcional: a la màquina host
-Si es vol poder accedir via hostname en comptes de fer servir la IP del contenidor:
-1. Comprovar la IP del contenidor amb la comanda `incus list`.
-2. Editar el fitxer de hosts amb la comanda `nano /etc/hosts`.
-3. Afegir una línina del tipus `<ip_contenidor>   	<hostname>`. Per exemple: `10.96.236.197   	git-sim`.
-4. Guardar el fitxer.
-
-## Opcional: a la màquina host
-Si es vol que es pugui accedir al contenidor via SSH sense que demani password.
-1. Generar les claus, **només si no s'ha fet mai**: `ssh-keygen -t rsa`.
-2. Copiar la clau pública al contenidor: `ssh-copy-id -i $HOME/.ssh/id_rsa.pub root@git-sim`.
-
 # Preparar un examen
 Els nivells del simulador es configuren fent servir un fitxer JSON, es recomana generar-los des del mateix simulador:
 ```
@@ -65,7 +16,57 @@ finish
 
 Un cop copiat el contingut, cal compilar l'aplicació de nou amb la comanda `yarn gulp fastBuild`.
 
-# Com s'ha creat una nova pestanya per als exàmens
+# Desenvolupament
+## Desplegament dins un contenidor LXC / Incus
+Es faran servir d'exemples comandes amb `incus`, però es pot fer servir `lxc` indistintament. 
+
+### A la màquina host
+```
+incus launch images:ubuntu/24.04 git-sim
+incus exec git-sim -- /bin/bash
+```
+### Al contenidor
+```
+apt install git nodejs npm apache2 nano openssh-server -y
+npm install -g yarn gulp-cli
+cd /var/www
+rm -rf html
+git clone https://github.com/ElPuig/learnGitBranching.git html
+cd html
+
+yarn install
+npx --yes browserslist@latest --update-db
+yarn gulp fastBuild
+```
+A partir d'aquest punt, obrint un navegador dins l'amfitrió i apuntant a l'adreça IP del contenidor, s'hauria de poder accedir al simulador. 
+
+## Activar l'accés al contenidor via SSH per a desenvolupar amb Visual Studio Code
+### A la màquina host
+```
+incus exec git-sim -- /bin/bash
+```
+### Al contenidor
+```
+sudo passwd root
+sudo nano /etc/ssh/sshd_config
+```
+Modificar la línia ` PermitRootLogin` perquè quedi com ` PermitRootLogin yes`.
+```
+sudo systemctl restart ssh
+```
+### Opcional: a la màquina host
+Si es vol poder accedir via hostname en comptes de fer servir la IP del contenidor:
+1. Comprovar la IP del contenidor amb la comanda `incus list`.
+2. Editar el fitxer de hosts amb la comanda `nano /etc/hosts`.
+3. Afegir una línina del tipus `<ip_contenidor>   	<hostname>`. Per exemple: `10.96.236.197   	git-sim`.
+4. Guardar el fitxer.
+
+### Opcional: a la màquina host
+Si es vol que es pugui accedir al contenidor via SSH sense que demani password.
+1. Generar les claus, **només si no s'ha fet mai**: `ssh-keygen -t rsa`.
+2. Copiar la clau pública al contenidor: `ssh-copy-id -i $HOME/.ssh/id_rsa.pub root@git-sim`.
+
+## Com s'ha creat una nova pestanya per als exàmens
 Perquè aparegui una pestanya "exàmens" s'ha fet el següent:
 1. src/js/intl: s'ha afegit una entrada per a traduir el nom de la pestanya (`exams-levels-tab`).
 2. src/js/views: s'ha afegit una nova entrada a l'array `tabs` dins el mètode `initialize` per als examens (`exams`).

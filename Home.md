@@ -12,14 +12,18 @@ define name
 edit dialog
 finish
 ```
-**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix:
+**Important:** el fitxer JSON que defineix el nivell conté la solució al mateix. Per a evitar que els alumnes puguin preparar-se la solució a l'examen abans de la data establerta, cal fer el següent:
 1. Cal ofuscar el codi font, es recomana la següent eina lliure i gratuïta: https://obfuscator.io/
-2. **NO** se n'ha de pujar al repositori, sinó que s'ha de copiar manualment al servidor, dins la carpeta `src\levels\exams` substituint el contingut d'algun dels fitxers ja existents.
-3. Al servidor ja s'ha configurat git per tal que ignori els canvis dins la carpeta `exams`, recorda fer el mateix al teu entorn de desenvolupament. 
+1. Cal modificar només aquests paràmetres de l'ofuscador:  
+![image](https://github.com/user-attachments/assets/c82a8b8f-b783-432a-90c7-2adf5354995f)
 
-Un cop copiat el contingut, cal compilar l'aplicació de nou amb la comanda `yarn gulp fastBuild`.
+1. Copiar el codi ofuscar, substituint el contingut d'algun examen ja existent dins la carpeta `src\levels\exams`.
+1. Pujar els canvis al repositori (`git push`). 
+1. Actualitzar el servidor de producció (`git pull && yarn gulp fastBuild`). 
 
-Finalment, compartir l'URL amb els alumnes fent servir el codi de l'examen (el codi sempre és exam_N_, on N és el codi numèric del nivell que assigna automàticament el simulador): `http://git-sim/?locale=es_ES&level=exams1`.
+**NOTA:** inicialment es volia mantenir aquest repositori com a públic amb finalitats educatives, però resulta senzill desofuscar el codi generat (https://obf-io.deobfuscate.io/) i obtenir així la solució a l'exercici. La idea és que el codi estigui obfuscat durant l'examen perquè no puguin obtenir la solució fent servir l'inspector d'objectes del navegador, tenint en compte que haurien de tenir l'accés a internet capat per a evitar l'ús d'eines de desofuscació.
+
+Finalment, compartir l'URL amb els alumnes fent servir el codi de l'examen (el codi sempre és `exam_N_`, on `N` és el codi numèric del nivell que assigna automàticament el simulador): `http://git-sim/?locale=es_ES&level=exams1`.
 
 # Desenvolupament
 ## Desplegament dins un contenidor LXC / Incus
